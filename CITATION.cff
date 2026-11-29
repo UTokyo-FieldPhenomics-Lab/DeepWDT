@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use DeepWDT, please cite the article below."
+title: "DeepWDT: Deep Waggle Dance Translator"
+type: software
+license: MIT
+version: 1.0.0
+repository-code: "https://github.com/UTokyo-FieldPhenomics-Lab/DeepWDT"
+authors:
+  - family-names: Grison
+    given-names: Sylvain
+  - family-names: Guo
+    given-names: Wei
+preferred-citation:
+  type: article
+  title: "Video based deep learning deciphers honeybee waggle dances in natural conditions"
+  journal: "Landscape Ecology"
+  volume: 40
+  issue: 11
+  start: 211
+  year: 2025
+  doi: "10.1007/s10980-025-02244-4"
+  authors:
+    - family-names: Grison
+      given-names: Sylvain
+    - family-names: Siddaganga
+      given-names: Rajath
+    - family-names: Hedge
+      given-names: Shrihari
+    - family-names: Burridge
+      given-names: James
+    - family-names: Blok
+      given-names: Pieter M.
+    - family-names: Krishnan
+      given-names: Smitha
+    - family-names: Brockmann
+      given-names: Axel
+    - family-names: Guo
+      given-names: Wei

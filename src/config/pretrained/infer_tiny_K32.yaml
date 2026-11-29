@@ -1,0 +1,45 @@
+# DeepWDT pretrained model: YOWOv2 tiny, 32-frame clips, trained on the Bengaluru (Apis dorsata) dataset.
+# Checkpoint: weights/deepwdt_tiny_K32_bengaluru.pth (see README, "Pretrained models").
+# Usage: put your videos in data/<name>/videos/ and run
+#   python main.py --mode infer --configuration src/config/pretrained/infer_tiny_K32.yaml
+infer:
+  dataset:
+    name: my_videos         # folder in data/ containing a videos/ subfolder
+    image_size: [224]
+    len_clip: 32            # must stay 32 for this checkpoint
+    classes: ['Dancing']
+    centered_clip: false
+  model:
+    name: 'yowo'
+    backbone_2d:
+      name: 'yolo_free_tiny'
+      frozen: false
+      pretrained: false     # COCO initialisation is not needed: all weights come from the checkpoint
+      stride: [8, 16, 32]
+    backbone_3d:
+      name: 'shufflenetv2'
+      frozen: false
+      pretrained: false     # same as above
+      memory_momentum: 0.9
+      model_size: "2.0x"
+    resume: weights/deepwdt_tiny_K32_bengaluru.pth
+    center_sampling_radius: 2.5
+    confidence_threshold: 0.01
+    nms_threshold: 0.3
+    top_k: 10
+    head_dim: 64
+    head_norm: BN
+    head_act: lrelu
+    num_cls_heads: 2
+    num_reg_heads: 2
+    head_depthwise: false
+  device: cuda              # or cpu
+  batch_size: 64
+  num_workers: 8
+  downscale_factor: 0.5     # 0.5 for 1920 x 1080 input, as in training; use 1 for 224 x 224 clips
+  confidence_threshold: 0.8
+  nms_threshold: 0.5
+  track_iou_threshold: 0.5
+  track_duration_threshold: 10
+  track_max_age: 5
+  track_duration_measurement_method: range

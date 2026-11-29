@@ -10,6 +10,7 @@ from .backbone_3d import build_backbone_3d
 from .encoder import build_channel_encoder
 from .head import build_head
 from src.utils.nms import multiclass_nms
+from src.utils.checkpoint import load_checkpoint
 
 
 class YOWO(nn.Module):
@@ -436,7 +437,7 @@ def build_yowo_model(model_configuration, centered_clip, device, trainable):
 
     if model_configuration.resume:
         print(f'Using pre-trained parameters from {model_configuration.resume}')
-        checkpoint = torch.load(model_configuration.resume, map_location='cpu')
+        checkpoint = load_checkpoint(model_configuration.resume)
         checkpoint_state_dict = checkpoint.pop("model")
         model.load_state_dict(checkpoint_state_dict)
 

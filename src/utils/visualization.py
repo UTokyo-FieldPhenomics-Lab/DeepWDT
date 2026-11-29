@@ -8,6 +8,18 @@ import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 
 
+def _save_figure(fig, path):
+    """Save a plotly figure as an image, or as html if image export (kaleido) is unavailable."""
+    try:
+        fig.write_image(path)
+    except Exception as error:
+        html_path = os.path.splitext(path)[0] + '.html'
+        fig.write_html(html_path)
+        print(f'Could not export {path} as an image ({type(error).__name__}); saved {html_path} instead. '
+              'Install kaleido (and Chrome for kaleido >= 1) to export images.')
+
+
+
 def make_inference_video(detections, save_folder, duration_measurement_method = 'range'):
     grouped = detections.groupby('video')
 
@@ -133,7 +145,7 @@ def make_evaluation_graphs(angles: list,
             mirror=True
         ),
     )
-    fig_angles.write_image(str(path_graphs_gtvsp_angles))
+    _save_figure(fig_angles, str(path_graphs_gtvsp_angles))
 
     # Graph 2: Ground Truth vs Measured Durations
     fig_durations = go.Figure()
@@ -171,7 +183,7 @@ def make_evaluation_graphs(angles: list,
             mirror=True
         ),
     )
-    fig_durations.write_image(str(path_graphs_gtvsp_durations))
+    _save_figure(fig_durations, str(path_graphs_gtvsp_durations))
 
     # Graph 3: Duration Error vs Ground Truth Durations
     duration_errors = [gt - m for gt, m in zip(gt_durations, measured_durations)]
@@ -203,7 +215,7 @@ def make_evaluation_graphs(angles: list,
             mirror=True
         ),
     )
-    fig_error.write_image(str(path_graphs_duration_error_vs_duration))
+    _save_figure(fig_error, str(path_graphs_duration_error_vs_duration))
 
 
 def make_evaluation_trajectory_graphs(ground_truth, detections, matches, trajectory_graphs_path, graph_size):

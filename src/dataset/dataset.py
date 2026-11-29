@@ -50,7 +50,12 @@ class WaggleDanceDataset(Dataset):
 
         label_path = os.path.join(self.path_data, 'labels', 'Dancing', video, '{:05d}.txt'.format(image_id))
 
-        max_num = len(os.listdir(os.path.join(self.path_data, 'rgb-images', 'Dancing',  video)))
+        # Labels use 0-based frame indices. Frame images are numbered from 00000.jpg by the
+        # current unpack.py, but from 00001.jpg by older versions, so detect the numbering and
+        # map each 0-based frame index to the right file (see _frame_path).
+        frame_dir = os.path.join(self.path_data, 'rgb-images', 'Dancing', video)
+        first_id = 0 if os.path.exists(os.path.join(frame_dir, '00000.jpg')) else 1
+        max_num = (first_id, len(os.listdir(frame_dir)))  # (file offset, number of frames)
 
         # Load images
         if self.centered_clip:
@@ -93,19 +98,19 @@ class WaggleDanceDataset(Dataset):
 
             return image_id, video_clip, target,
 
+    def _frame_path(self, video, frame_index, max_num):
+        first_id, num_frames = max_num
+        frame_index = min(max(frame_index, 0), num_frames - 1)  # repeat edge frames
+        return os.path.join(self.path_data, 'rgb-images', 'Dancing', video,
+                            '{:05d}.jpg'.format(frame_index + first_id))
+
     def _pull_clip_past(self, image_id, video, max_num):
         video_clip = []
 
         for i in reversed(range(self.len_clip)):
             img_id_temp = image_id - i
 
-            if img_id_temp < 1:
-                img_id_temp = 1
-            elif img_id_temp > max_num:
-                img_id_temp = max_num
-
-            image_path_temp = os.path.join(self.path_data, 'rgb-images', 'Dancing', video,
-                                           '{:05d}.jpg'.format(img_id_temp))
+            image_path_temp = self._frame_path(video, img_id_temp, max_num)
 
             frame = Image.open(image_path_temp).convert('RGB')
 
@@ -123,13 +128,7 @@ class WaggleDanceDataset(Dataset):
 
             img_id_temp = image_id + offset
 
-            if img_id_temp < 1:
-                img_id_temp = 1
-
-            elif img_id_temp > max_num:
-                img_id_temp = max_num
-
-            image_path_temp = os.path.join(self.path_data, 'rgb-images', 'Dancing', video, '{:05d}.jpg'.format(img_id_temp))
+            image_path_temp = self._frame_path(video, img_id_temp, max_num)
 
             frame = Image.open(image_path_temp).convert('RGB')
 

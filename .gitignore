@@ -176,3 +176,5 @@ venv
 .idea
 .pypirc
 /src/config/perso
+# Model weights (download from the GitHub Release, see README)
+/weights/*.pth

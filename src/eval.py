@@ -7,6 +7,7 @@ from tqdm import tqdm
 from src.dataset import build_dataset, CollateFunction, EvalTransform
 from src.evaluation import get_metrics
 from src.model import build_yowo_model, track
+from src.utils.checkpoint import load_checkpoint
 from src.utils import thieve_confidence, grouped_nms, make_evaluation_graphs, make_evaluation_trajectory_graphs
 from src.config import load_configuration
 
@@ -44,7 +45,7 @@ def eval_function(path_configuration):
                              device=device,
                              trainable=True,
                              centered_clip=eval_configuration.dataset.centered_clip)
-    checkpoint_path = torch.load(eval_configuration.weights, map_location='cpu').pop("model")
+    checkpoint_path = load_checkpoint(eval_configuration.weights).pop("model")
     model.load_state_dict(checkpoint_path)
     model = model.to(device).eval()
 

@@ -1,12 +1,14 @@
+# DeepWDT pretrained model: YOWOv2 tiny, 32-frame clips, trained on the Bengaluru (Apis dorsata) dataset.
+# Checkpoint: weights/deepwdt_tiny_K32_bengaluru.pth (see README, "Pretrained models").
+# Usage (after preparing the dataset with src/dataset/unpack.py):
+#   python main.py --mode eval --configuration src/config/pretrained/eval_tiny_K32.yaml
 eval:
-  device: cuda
-  weights: C:\Users\CREST\Documents\GitHub\DeepWDT\runs\train\250702-211528-divine-tomcat-9132\weights\epoch_20.pth
-#  weights: C:\Users\CREST\Documents\GitHub\DeepWDT\runs\train\250709-182141-rested-troll-5437\weights\epoch_20.pth
+  device: cuda              # or cpu
+  weights: weights/deepwdt_tiny_K32_bengaluru.pth
   dataset:
-    name: apis_dorsata_01
-#    name: apis_dorsata_x_mellifera_01
+    name: bengaluru
     image_size: [224]
-    len_clip: 32
+    len_clip: 32            # must stay 32 for this checkpoint
     classes: ['Dancing']
     centered_clip: false
   model:
@@ -14,12 +16,12 @@ eval:
     backbone_2d:
       name: 'yolo_free_tiny'
       frozen: false
-      pretrained: true
+      pretrained: false     # COCO initialisation is not needed: all weights come from the checkpoint
       stride: [8, 16, 32]
     backbone_3d:
       name: 'shufflenetv2'
       frozen: false
-      pretrained: true
+      pretrained: false     # same as above
       memory_momentum: 0.9
       model_size: "2.0x"
     center_sampling_radius: 2.5
@@ -34,7 +36,7 @@ eval:
     head_depthwise: false
   batch_size: 32
   num_workers: 8
-  split: val
+  split: test
   confidence_threshold: 0.5
   iou_threshold: 0.5
   nms_threshold: 0.5

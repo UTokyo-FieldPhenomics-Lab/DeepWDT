@@ -1,3 +1,4 @@
+from omegaconf import OmegaConf
 import os
 import time
 from pathlib import Path
@@ -172,7 +173,7 @@ def train_function(run_name, path_configuration):
                 {
                     'model': model.state_dict(),
                     'epoch': epoch,
-                    'args': configuration
+                    'args': OmegaConf.to_container(configuration, resolve=True)
                 },
                 checkpoint_path)
 
@@ -230,7 +231,7 @@ def train_function(run_name, path_configuration):
             detections = track(detections,
                                iou_threshold = eval_configuration.track_iou_threshold,
                                duration_threshold = eval_configuration.track_duration_threshold,
-                               duration_measurement_method = eval_configuration.track_duration_measurement_method,
+                               duration_measurement_method = eval_configuration.duration_measurement_method,
                                max_age=eval_configuration.track_max_age)
 
             # Compute evaluation metrics

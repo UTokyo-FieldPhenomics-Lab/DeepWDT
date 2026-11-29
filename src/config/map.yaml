@@ -3,6 +3,7 @@ map:
   hive_coordinates: []
   video_framerate: 30
   duration_measurement_method: range
+  duration_threshold: 30
   clustering:
     dbscan:
       point_min: 10

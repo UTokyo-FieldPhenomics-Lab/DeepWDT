@@ -38,4 +38,4 @@ infer:
   track_iou_threshold: 0.5
   track_duration_threshold: 10
   track_max_age: 5
-  duration_measurement_method: range
+  track_duration_measurement_method: range
