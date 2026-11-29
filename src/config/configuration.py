@@ -98,7 +98,7 @@ class EvalConfig:
     track_iou_threshold: float = 0.3
     track_duration_threshold: int = 15
     track_max_age: int = 3
-    duration_measurement_method: str = range
+    duration_measurement_method: str = 'range'
     correction_factor: float = 0
 
 @dataclass

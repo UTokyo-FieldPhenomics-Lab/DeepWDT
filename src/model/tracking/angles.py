@@ -2,6 +2,7 @@ import math
 from functools import partial
 
 import numpy as np
+import pandas as pd
 from sklearn.decomposition import PCA
 
 
@@ -46,9 +47,12 @@ def get_angles(detections, decile_1=0, decile_2=100):
     detections['center_x'], detections['center_y'] = ((detections['x0'] + detections['x1']) / 2,
                                                       (detections['y0'] + detections['y1']) / 2)
 
-    detections = (detections.sort_values(by=['run_id', 'frame_id'])
-                            .groupby('run_id', group_keys=False)
-                            .apply(partial(thieve_deciles, decile_1=decile_1, decile_2=decile_2)))
+    # Filter each run separately. Written without groupby().apply(), which drops the grouping
+    # column ('run_id') from the result in pandas >= 3.0.
+    detections = detections.sort_values(by=['run_id', 'frame_id'])
+    runs = [thieve_deciles(group, decile_1=decile_1, decile_2=decile_2)
+            for _, group in detections.groupby('run_id', sort=True)]
+    detections = pd.concat(runs) if runs else detections.iloc[0:0]
 
     angle_dict = {}
 

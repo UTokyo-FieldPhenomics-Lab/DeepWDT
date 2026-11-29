@@ -19,3 +19,8 @@ class NoOpMLflow:
     @staticmethod
     def log_artifact(config):
         pass
+    def __getattr__(self, name):
+        """Accept any other MLflow call (log_metric, log_param, ...) and do nothing."""
+        def no_op(*args, **kwargs):
+            return None
+        return no_op

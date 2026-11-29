@@ -1,0 +1,34 @@
+# Core (training, evaluation, inference)
+torch>=1.13          # install the build matching your CUDA version from https://pytorch.org
+torchvision>=0.14
+numpy
+pandas
+opencv-python
+pillow
+omegaconf
+tqdm
+scipy
+thop
+petname
+
+# Tracking
+filterpy
+lap
+
+# Evaluation graphs (graphs are saved as png with kaleido, which needs Chrome for kaleido >= 1; otherwise as html)
+matplotlib
+plotly
+kaleido
+scikit-learn
+
+# Mapping dances to geographic coordinates
+shapely
+geopandas
+geopy
+folium
+timezonefinder
+pytz
+pysolar
+
+# Optional: experiment tracking during training (set mlflow: false in the config to skip)
+mlflow

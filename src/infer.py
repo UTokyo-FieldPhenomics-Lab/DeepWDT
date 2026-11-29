@@ -38,7 +38,7 @@ def infer_function(path_configuration):
                              centered_clip=infer_configuration.dataset.centered_clip)
     model.eval()
     model.trainable = False
-    model = model.to(device).train()
+    model = model.to(device).eval()
     print('Model built!')
 
     for video_name in videos:

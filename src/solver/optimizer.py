@@ -1,3 +1,4 @@
+from src.utils.checkpoint import load_checkpoint
 import torch
 from torch import optim
 
@@ -27,7 +28,7 @@ def build_optimizer(solver, model, base_lr=0.0, resume=None):
 
     if resume:
         print('keep training: ', resume)
-        checkpoint = torch.load(resume)
+        checkpoint = load_checkpoint(resume)
         # checkpoint state dict
         checkpoint_state_dict = checkpoint.pop("optimizer")
         optimizer.load_state_dict(checkpoint_state_dict)
